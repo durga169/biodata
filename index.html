@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>V Sri Durga — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --accent:#FF4D6D;
+    --accent2:#00C2A8;
+    --accent3:#FFB703;
+    --dark:#0D0D0D;
+    --surface:#141414;
+    --surface2:#1C1C1C;
+    --border:#2A2A2A;
+    --text:#F0F0F0;
+    --muted:#888;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(13,13,13,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:0.05em;color:var(--accent)}
+  nav ul{list-style:none;display:flex;gap:2rem}
+  nav ul a{font-size:0.85rem;font-weight:500;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+  nav ul a:hover{color:var(--accent)}
+  .badge{background:var(--accent);color:#fff;font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:0.06em}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;pointer-events:none}
+  .hero-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.15}
+  .blob1{width:500px;height:500px;background:var(--accent);top:-100px;right:-100px}
+  .blob2{width:400px;height:400px;background:var(--accent2);bottom:-50px;left:200px}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:6px 16px;font-size:0.8rem;color:var(--accent2);font-weight:500;margin-bottom:1.5rem;width:fit-content}
+  .hero-tag span{width:8px;height:8px;border-radius:50%;background:var(--accent2);display:inline-block;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.3)}}
+  h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,6vw,5rem);line-height:1.05;margin-bottom:0.3rem}
+  h1 .name{color:var(--text)}
+  h1 .role{color:var(--accent)}
+  .hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin:1.2rem 0 2rem}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{display:inline-block;padding:0.75rem 1.8rem;border-radius:6px;font-weight:500;font-size:0.9rem;transition:all 0.2s;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#e03d5a;transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--border);color:var(--text)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .ticker{margin-top:3rem;overflow:hidden;white-space:nowrap;border-top:1px solid var(--border);padding-top:1.5rem}
+  .ticker-inner{display:inline-flex;gap:2.5rem;animation:ticker 18s linear infinite}
+  .ticker-item{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+  .ticker-item span{color:var(--accent);margin-right:0.5rem}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+  .section-label{font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem}
+  .section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:2.5rem;line-height:1.2}
+  .divider{height:1px;background:var(--border);margin:0 3rem}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .about-text p{color:#B0B0B0;margin-bottom:1rem;font-size:1.02rem}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+  .stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center}
+  .stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;color:var(--accent)}
+  .stat-lbl{font-size:0.78rem;color:var(--muted);margin-top:2px}
+  .profile-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center}
+  .avatar-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:#fff;margin:0 auto 1rem}
+  .profile-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem}
+  .profile-role{font-size:0.85rem;color:var(--muted);margin-bottom:1.2rem}
+  .profile-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .tag{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:0.75rem;color:var(--muted)}
+
+  /* SKILLS */
+  #skills{background:var(--surface);padding:6rem 0}
+  .skills-inner{max-width:1100px;margin:0 auto;padding:0 3rem}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+  .skill-card{background:var(--dark);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color 0.2s,transform 0.2s}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .skill-icon{font-size:1.8rem;margin-bottom:0.8rem}
+  .skill-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.4rem}
+  .skill-desc{font-size:0.82rem;color:var(--muted);line-height:1.5}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:0.8rem}
+  .skill-tag{background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.25);color:var(--accent);font-size:0.7rem;padding:2px 8px;border-radius:12px}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .project-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color 0.2s,transform 0.2s}
+  .project-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+  .project-img{width:100%;height:200px;object-fit:cover;display:block;background:var(--surface)}
+  .project-img-placeholder{width:100%;height:200px;display:flex;align-items:center;justify-content:center;background:var(--surface);font-size:2.5rem}
+  .project-body{padding:1.5rem}
+  .project-num{font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem}
+  .project-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.6rem;line-height:1.3}
+  .project-desc{font-size:0.85rem;color:#999;line-height:1.6;margin-bottom:1rem}
+  .project-stack{display:flex;flex-wrap:wrap;gap:5px}
+  .stack-tag{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2px 9px;font-size:0.72rem;color:var(--muted)}
+
+  /* CONTACT */
+  #contact{background:var(--surface);padding:6rem 0}
+  .contact-inner{max-width:1100px;margin:0 auto;padding:0 3rem}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .contact-intro{font-size:1rem;color:#999;line-height:1.8;margin-bottom:1.5rem}
+  .contact-links{display:flex;flex-direction:column;gap:1rem}
+  .contact-link{display:flex;align-items:center;gap:1rem;background:var(--dark);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;transition:border-color 0.2s}
+  .contact-link:hover{border-color:var(--accent)}
+  .contact-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .icon-email{background:rgba(255,77,109,0.12)}
+  .icon-gh{background:rgba(255,183,3,0.12)}
+  .icon-li{background:rgba(0,194,168,0.12)}
+  .contact-link-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+  .contact-link-val{font-size:0.9rem;font-weight:500;color:var(--text)}
+  .location-box{background:var(--dark);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-top:1.5rem}
+  .loc-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem}
+  .loc-val{font-weight:500;font-size:0.95rem}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem;font-size:0.8rem;color:var(--muted);border-top:1px solid var(--border)}
+
+  @media(max-width:700px){
+    nav{padding:1rem 1.2rem}
+    nav ul{gap:1rem}
+    #hero,section{padding:5rem 1.2rem 3rem}
+    .about-grid,.projects-grid,.contact-grid{grid-template-columns:1fr}
+    .divider{margin:0 1.2rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VSD</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="badge">Open to Opportunities</span>
+</nav>
+
+<section id="hero" style="max-width:100%;padding-left:3rem;padding-right:3rem">
+  <div class="hero-bg">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+  </div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-tag"><span></span> Available for Internships &amp; Collaborations</div>
+    <h1>
+      <div class="name">V Sri Durga</div>
+      <div class="role">BCA Student &amp; Developer</div>
+    </h1>
+    <p class="hero-sub">Building practical applications at the intersection of software development, computer vision, and IoT — from campus tools to intelligent systems.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="ticker">
+      <div class="ticker-inner">
+        <span class="ticker-item"><span>▸</span> Python</span>
+        <span class="ticker-item"><span>▸</span> Java</span>
+        <span class="ticker-item"><span>▸</span> HTML &amp; CSS</span>
+        <span class="ticker-item"><span>▸</span> C Programming</span>
+        <span class="ticker-item"><span>▸</span> IoT</span>
+        <span class="ticker-item"><span>▸</span> Computer Vision</span>
+        <span class="ticker-item"><span>▸</span> Python</span>
+        <span class="ticker-item"><span>▸</span> Java</span>
+        <span class="ticker-item"><span>▸</span> HTML &amp; CSS</span>
+        <span class="ticker-item"><span>▸</span> C Programming</span>
+        <span class="ticker-item"><span>▸</span> IoT</span>
+        <span class="ticker-item"><span>▸</span> Computer Vision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about" style="max-width:1100px;margin:0 auto">
+  <div class="section-label">01 — About</div>
+  <div class="section-title">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong style="color:var(--text)">V Sri Durga</strong>, a motivated BCA student with a strong interest in software development, computer vision, and IoT technologies.</p>
+      <p>I enjoy building practical, real-world applications that solve meaningful problems — from hospital systems that improve patient experience to intelligent toll automation using embedded hardware.</p>
+      <p>My journey spans across writing clean backend logic in <strong style="color:var(--accent2)">Java</strong> and <strong style="color:var(--accent2)">Python</strong>, crafting responsive frontends with <strong style="color:var(--accent2)">HTML &amp; CSS</strong>, and wiring up physical systems with <strong style="color:var(--accent2)">Arduino and IoT sensors</strong>.</p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num">2+</div><div class="stat-lbl">Projects Built</div></div>
+        <div class="stat-box"><div class="stat-num">4+</div><div class="stat-lbl">Languages</div></div>
+        <div class="stat-box"><div class="stat-num">BCA</div><div class="stat-lbl">Degree in Progress</div></div>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="avatar-circle">VSD</div>
+      <div class="profile-name">V Sri Durga</div>
+      <div class="profile-role">BCA Student · Developer</div>
+      <div class="profile-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">C</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Bengaluru, India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div id="skills" style="width:100%">
+  <div class="skills-inner">
+    <div class="section-label">02 — Skills</div>
+    <div class="section-title">What I Work With</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML &amp; CSS</div>
+        <div class="skill-desc">Building structured, responsive, and visually clean web pages for real-world applications.</div>
+        <div class="skill-tags"><span class="skill-tag">Frontend</span><span class="skill-tag">Responsive</span><span class="skill-tag">Web</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Scripting, automation, data handling, and computer vision projects using Python libraries.</div>
+        <div class="skill-tags"><span class="skill-tag">Scripting</span><span class="skill-tag">CV</span><span class="skill-tag">Automation</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☕</div>
+        <div class="skill-name">Java</div>
+        <div class="skill-desc">Object-oriented programming, data structures, and backend logic for academic and personal projects.</div>
+        <div class="skill-tags"><span class="skill-tag">OOP</span><span class="skill-tag">DSA</span><span class="skill-tag">Backend</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">C Programming</div>
+        <div class="skill-desc">Systems-level programming and understanding hardware operations close to the metal.</div>
+        <div class="skill-tags"><span class="skill-tag">Systems</span><span class="skill-tag">Memory</span><span class="skill-tag">Algorithms</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔌</div>
+        <div class="skill-name">IoT &amp; Arduino</div>
+        <div class="skill-desc">Designing embedded systems using sensors, servo motors, and microcontrollers for real-world automation.</div>
+        <div class="skill-tags"><span class="skill-tag">Arduino</span><span class="skill-tag">Sensors</span><span class="skill-tag">Embedded</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">👁️</div>
+        <div class="skill-name">Computer Vision</div>
+        <div class="skill-desc">Exploring image recognition and visual intelligence for intelligent automation systems.</div>
+        <div class="skill-tags"><span class="skill-tag">OpenCV</span><span class="skill-tag">Detection</span><span class="skill-tag">AI</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="projects" style="max-width:1100px;margin:0 auto">
+  <div class="section-label">03 — Projects</div>
+  <div class="section-title">Things I've Built</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-img-placeholder" style="background:#1a1a2e;color:#FF4D6D;font-size:3rem">🏥</div>
+      <div class="project-body">
+        <div class="project-num">01 — Academic Project</div>
+        <div class="project-title">Hospital Appointment Booking System</div>
+        <div class="project-desc">A web-based platform that streamlines the process of scheduling hospital appointments. Patients can register, browse available doctors, book appointments by date and department, and receive confirmations — reducing waiting times and administrative overhead.</div>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">Database</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-body" style="padding:0">
+        <img src="/mnt/user-data/uploads/1776961166249_image.png" alt="IoT Toll Gate System" style="width:100%;height:200px;object-fit:cover;display:block;border-radius:14px 14px 0 0" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div style="display:none;width:100%;height:200px;align-items:center;justify-content:center;background:var(--surface);font-size:3rem;border-radius:14px 14px 0 0">🚗</div>
+      </div>
+      <div class="project-body">
+        <div class="project-num">02 — IoT Project</div>
+        <div class="project-title">IoT Smart Toll Gate System</div>
+        <div class="project-desc">An Arduino-powered intelligent toll gate that uses an ultrasonic sensor to detect approaching vehicles and a servo motor to automatically raise and lower the barrier. Built to demonstrate real-world embedded automation on a physical prototype track.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Arduino</span>
+          <span class="stack-tag">C</span>
+          <span class="stack-tag">Ultrasonic Sensor</span>
+          <span class="stack-tag">Servo Motor</span>
+          <span class="stack-tag">IoT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div id="contact" style="width:100%">
+  <div class="contact-inner">
+    <div class="section-label">04 — Contact</div>
+    <div class="section-title">Let's Connect</div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I'm always open to learning opportunities, internships, and collaborations on meaningful projects. If something I've built resonates with you, let's talk!</p>
+        <div class="location-box">
+          <div class="loc-label">📍 Location</div>
+          <div class="loc-val">Bengaluru, Karnataka, India</div>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:vallamkonda246@gmail.com" class="contact-link">
+          <div class="contact-icon icon-email">✉️</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">vallamkonda246@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/durga-vallamkonda" target="_blank" class="contact-link">
+          <div class="contact-icon icon-li">💼</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">durga-vallamkonda →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Crafted with care by V Sri Durga · BCA Student · Bengaluru</footer>
+
+</body>
+</html>
